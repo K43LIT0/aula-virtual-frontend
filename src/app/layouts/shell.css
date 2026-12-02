@@ -1,0 +1,33 @@
+.aula .app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+.aula aside{background:var(--panel);border-right:1px solid var(--line);padding:var(--space-5) var(--space-4);position:sticky;top:0;height:100vh;overflow:auto}
+.aula .btn.sidebar-close{display:none;width:100%;margin-bottom:var(--space-4)}
+.aula .brand{display:flex;gap:var(--space-3);align-items:center;margin:0 var(--space-2) var(--space-4)}
+.aula .brand svg{flex:none}
+.aula .brand__icon{color:var(--primary)}
+.aula .brand b{font-size:var(--text-md);letter-spacing:.2px}
+.aula .brand small{display:block;color:var(--muted);font-size:var(--text-xs)}
+.aula .usercard{border-bottom:1px solid var(--line);padding:0 var(--space-2) var(--space-4);margin-bottom:var(--space-4)}
+.aula .usercard__who{display:grid;gap:var(--space-1);justify-items:start;margin-bottom:var(--space-3)}
+.aula .usercard__who b{font-size:var(--text-base);overflow-wrap:anywhere}
+.aula .usercard__actions{display:flex;gap:var(--space-2)}
+.aula .badge{display:inline-flex;align-items:center;gap:var(--space-1);font-size:var(--text-xs);font-weight:600;padding:2px var(--space-2);border-radius:var(--radius-full);border:1px solid;white-space:nowrap}
+.aula .badge--estudiante{color:var(--primary);border-color:var(--primary-d);background:var(--active-bg)}
+.aula .badge--docente{color:var(--info);border-color:var(--info-line);background:var(--info-bg)}
+.aula .badge--administrativo{color:var(--accent);border-color:var(--warn-line);background:var(--warn-bg)}
+.aula .sections{display:grid;gap:var(--space-1);margin-bottom:var(--space-4)}
+.aula .section-link{display:flex;align-items:center;gap:var(--space-3);width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--text);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);min-height:44px;transition:background var(--dur-fast)}
+.aula .section-link:hover{background:var(--panel2)}
+.aula .section-link.is-active{background:var(--active-bg);border-color:var(--primary-d);font-weight:600}
+.aula .section-link .ico{color:var(--primary)}
+.aula main{padding:var(--space-8) clamp(16px,4vw,48px) 80px;max-width:1080px;width:100%;min-width:0}
+.aula .menu-toggle{display:none}
+
+.aula .theme-btn{padding:0;width:44px;min-width:44px;flex:none}
+@media (max-width:860px){
+  .aula .app{grid-template-columns:1fr}
+  .aula aside{position:fixed;inset:0 20% 0 0;z-index:40;transform:translateX(-102%);transition:transform var(--dur-base) var(--ease-drawer);visibility:hidden}
+  .aula aside.is-open{transform:none;visibility:visible}
+  .aula .menu-toggle{display:inline-flex;margin-bottom:var(--space-3)}
+  .aula .btn.sidebar-close{display:inline-flex}
+}
+.aula .lesson-item,.aula .section-link,.aula a.btn{text-decoration:none}

@@ -1,0 +1,67 @@
+/* =====================================================================
+   TOKENS · paleta "tinta, señal y alcance" (la misma del landing y del aula)
+   Un azul tinta de base y un color por fase de un pentest: laboratorio, reconocimiento, explotación e informe.
+   ===================================================================== */
+:root{
+  /* color · base */
+  --bg:#080E20; --panel:#0F1830; --panel2:#15213F; --line:#223058; --line-strong:#5C6E9E;
+  --text:#E9EEFF; --muted:#A3B0D4;
+  /* color · brand y semánticos */
+  --primary:#2DD4BF; --primary-d:#0D9488; --accent:#FFB547;
+  --ok:#34D399; --bad:#FF8A80; --info:#7B8BFF;
+  /* color · una fase por módulo del curso (laboratorio, reconocimiento, explotación, informe) */
+  --ph1:#2DD4BF; --ph2:#7B8BFF; --ph3:#FF7A6B; --ph4:#FFB547;
+  /* color · superficies de estado (fondo + borde) */
+  --code:#0A1128; --code-text:#CFE0FF; --track:#0A1230; --active-bg:#15213F;
+  --ok-bg:#0f2a22; --ok-line:#1f5f47;
+  --bad-bg:#33161c; --bad-line:#8a3a40;
+  --warn-bg:#2d2310; --warn-line:#7a5a14;
+  --info-bg:#161f4a; --info-line:#3d4bb0;
+  --black:#000;
+  --overlay:rgb(4 7 18 / .66);
+  /* color · texto sobre fondos de color */
+  --on-primary:#032420; --on-accent:#2a1800; --on-ok:#06281c; --on-primary-2:#05403a;
+  /* color · extra del confeti */
+  --confetti-4:#7B8BFF; --confetti-5:#FF7A6B;
+  /* documento impreso (certificado y constancia): papel claro */
+  --paper:#FBFAF6; --ink:#14202E; --paper-accent:#0F766E; --paper-muted:#4A5A6A; --paper-rule:#B7791F;
+  /* elevación: sombras neutras con desplazamiento y desenfoque */
+  --shadow-pop:0 18px 44px rgb(0 0 0 / .4);
+  --shadow-soft:0 6px 18px rgb(0 0 0 / .22);
+  /* espaciado */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px; --space-12:48px;
+  /* tipografía */
+  --font:"Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"Cascadia Mono",monospace;
+  --text-xs:12px; --text-sm:14px; --text-base:16px; --text-md:18px; --text-lg:20px; --text-xl:30px; --text-2xl:56px;
+  /* radio */
+  --radius-xs:2px; --radius-sm:8px; --radius-md:12px; --radius-full:99px; --radius-round:50%;
+  /* movimiento */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);   /* movimiento que ocurre dentro de la pantalla */
+  --ease-drawer:cubic-bezier(.32,.72,0,1);    /* paneles que se deslizan (menú lateral) */
+  --dur-quick:120ms; --dur-short:160ms; --dur-enter:200ms;
+  --dur-fast:.15s; --dur-base:.25s; --dur-slow:.5s; --dur-anim:.35s;
+}
+
+/* =====================================================================
+   TEMA CLARO. El oscuro es el de :root; `data-theme` lo fija ThemeProvider (y public/theme-init.js al cargar).
+   Cada par texto/fondo se comprobó con relación de contraste AA (4.5:1 en texto, 3:1 en bordes de controles).
+   ===================================================================== */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F3F5FF; --panel:#FFFFFF; --panel2:#E9EDFB; --line:#D4DBF2; --line-strong:#6573A3;
+  --text:#0A1230; --muted:#46537F;
+  --primary:#0F766E; --primary-d:#0B5E58; --accent:#B45309;
+  --ok:#15803D; --bad:#B91C1C; --info:#3949D6;
+  --ph1:#0F766E; --ph2:#3949D6; --ph3:#C2392B; --ph4:#A15C07;
+  --code:#EAEFFB; --code-text:#14304F; --track:#DCE3F5; --active-bg:#DDE5FB;
+  --ok-bg:#E6F5EC; --ok-line:#86C9A1; --bad-bg:#FCEAEA; --bad-line:#E4A1A1;
+  --warn-bg:#FCF1DD; --warn-line:#E0B66B; --info-bg:#E7EBFF; --info-line:#A3AEEE;
+  --overlay:rgb(10 18 48 / .5);
+  --on-primary:#FFFFFF; --on-accent:#FFFFFF; --on-ok:#FFFFFF; --on-primary-2:#D7F3EF;
+  --confetti-4:#2563EB; --confetti-5:#DB2777;
+  --shadow-pop:0 18px 44px rgb(10 18 48 / .22);
+  --shadow-soft:0 6px 18px rgb(10 18 48 / .12);
+}
+:root[data-theme="dark"]{ color-scheme:dark; }

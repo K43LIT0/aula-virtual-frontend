@@ -1,0 +1,50 @@
+/* Avisos, diálogo de confirmación, esqueletos de carga y estados vacíos. Sin ámbito: las clases son únicas. */
+
+/* ---------- avisos ---------- */
+.toasts{position:fixed;right:var(--space-5);bottom:var(--space-5);z-index:80;display:grid;gap:var(--space-3);width:min(400px,calc(100vw - 2 * var(--space-4)));pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:var(--space-3);background:var(--panel);color:var(--text);border:1px solid var(--tone-line,var(--line));border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);box-shadow:var(--shadow-pop);opacity:1;transform:none;transition:opacity var(--dur-anim) var(--ease-out),transform var(--dur-anim) var(--ease-out)}
+/* entrada con transición (se puede interrumpir a mitad de camino; un keyframe reiniciaría desde cero) */
+@starting-style{.toast{opacity:0;transform:translateY(16px) scale(.97)}}
+.toast>.ico{color:var(--tone,var(--primary))}
+.toast--ok{--tone:var(--ok);--tone-line:var(--ok-line)}
+.toast--bad{--tone:var(--bad);--tone-line:var(--bad-line)}
+.toast--warn{--tone:var(--accent);--tone-line:var(--warn-line)}
+.toast--info{--tone:var(--info);--tone-line:var(--info-line)}
+.toast__text{flex:1;font-size:var(--text-sm);line-height:1.4}
+.toast__action{background:none;border:0;color:var(--primary);font:700 var(--text-sm) var(--font);padding:var(--space-2);min-height:36px;border-radius:var(--radius-sm);text-decoration:underline;text-underline-offset:3px}
+.toast__action:hover{background:var(--panel2)}
+.toast__close{background:none;border:0;color:var(--muted);width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius-sm)}
+.toast__close:hover{background:var(--panel2);color:var(--text)}
+.toast.is-leaving{opacity:0;transform:translateY(8px);transition-duration:var(--dur-short)}
+
+/* ---------- diálogo de confirmación ---------- */
+dialog.dlg{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--panel);color:var(--text);padding:var(--space-6);width:min(440px,calc(100% - 2 * var(--space-4)));box-shadow:var(--shadow-pop)}
+dialog.dlg[open]{animation:dlg-in .28s var(--ease-out)}
+dialog.dlg::backdrop{background:var(--overlay)}
+dialog.dlg[open]::backdrop{animation:fade-in .25s ease-out}
+@keyframes dlg-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes fade-in{from{opacity:0}}
+.dlg__icon{width:44px;height:44px;border-radius:var(--radius-round);display:grid;place-items:center;margin-bottom:var(--space-4);background:var(--info-bg);color:var(--info)}
+.dlg__icon[data-tone="bad"]{background:var(--bad-bg);color:var(--bad)}
+.dlg__title{font-size:var(--text-lg);margin:0 0 var(--space-2)}
+.dlg__body{margin:0 0 var(--space-6);color:var(--muted);line-height:1.5}
+.dlg__actions{display:flex;gap:var(--space-3);justify-content:flex-end;flex-wrap:wrap}
+.btn.btn--danger-solid{background:var(--bad);color:var(--black)}
+:root[data-theme="light"] .btn.btn--danger-solid{color:#fff}
+
+/* ---------- esqueletos de carga: conservan el espacio y evitan saltos de diseño ---------- */
+.skeleton{display:block;background:var(--panel2);border-radius:var(--radius-sm);animation:skeleton 1.5s ease-in-out infinite}
+@keyframes skeleton{50%{opacity:.45}}
+.skeleton-rows{display:grid;gap:var(--space-3);padding:var(--space-4)}
+
+/* ---------- estado vacío: invita a actuar, no solo informa ---------- */
+.empty-state{display:grid;justify-items:center;text-align:center;gap:var(--space-2);padding:var(--space-8) var(--space-4);color:var(--muted)}
+.empty-state>.ico{color:var(--primary);margin-bottom:var(--space-2)}
+.empty-state h3{margin:0;color:var(--text);font-size:var(--text-md)}
+.empty-state p{margin:0 0 var(--space-3);max-width:44ch}
+
+@media (max-width:640px){ .toasts{right:var(--space-4);left:var(--space-4);width:auto;bottom:var(--space-4)} }
+@media (prefers-reduced-motion:reduce){
+  dialog.dlg[open],dialog.dlg[open]::backdrop,.skeleton{animation:none}
+  .toast,.toast.is-leaving{transition-property:opacity}  /* los avisos solo se funden, no se mueven */
+}

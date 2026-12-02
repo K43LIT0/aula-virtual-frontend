@@ -1,0 +1,87 @@
+.aula .progress{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-5)}
+.aula .progress__top{display:flex;justify-content:space-between;font-size:var(--text-sm);color:var(--muted)}
+.aula .progress__top b{color:var(--text);font-size:var(--text-base);font-variant-numeric:tabular-nums}
+.aula .progress__xp{margin-top:var(--space-2);font-size:var(--text-xs);color:var(--accent)}
+.aula .nav-module{margin:var(--space-4) var(--space-2) var(--space-2);font-size:var(--text-xs);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.aula .lesson-item{display:flex;align-items:center;gap:var(--space-3);width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--text);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);min-height:44px;transition:background var(--dur-fast)}
+.aula .lesson-item:hover{background:var(--panel2)}
+.aula .lesson-item.is-active{background:var(--active-bg);border-color:var(--primary-d);font-weight:600}
+.aula .lesson-item__dot{width:24px;height:24px;flex:none;border-radius:var(--radius-round);border:2px solid var(--line-strong);display:grid;place-items:center;font-size:var(--text-xs);color:var(--muted);font-variant-numeric:tabular-nums}
+.aula .lesson-item.is-active .lesson-item__dot{border-color:var(--primary);color:var(--primary)}
+.aula .lesson-item.is-done .lesson-item__dot{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.aula .lesson-item__title{font-size:var(--text-sm);line-height:1.3}
+.aula .tabs{display:flex;gap:var(--space-2);border-bottom:1px solid var(--line);margin-bottom:var(--space-6);flex-wrap:wrap}
+.aula .tab{background:none;border:0;color:var(--muted);padding:var(--space-3) var(--space-4);border-bottom:3px solid transparent;min-height:44px;display:flex;gap:var(--space-2);align-items:center;transition:color var(--dur-fast)}
+.aula .tab:hover{color:var(--text)}
+.aula .tab__n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:var(--radius-round);border:1px solid var(--line-strong);font-size:var(--text-xs);font-variant-numeric:tabular-nums}
+.aula .tab.is-active{color:var(--text);border-color:var(--primary)}
+.aula .tab.is-active .tab__n{border-color:var(--primary);color:var(--primary)}
+.aula .tab__ck{color:var(--ok)}
+.aula .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5);margin-bottom:var(--space-4)}
+.aula .card--flush{padding:0;overflow:hidden}
+.aula .card--narrow{max-width:460px}
+.aula .video{aspect-ratio:16/9;background:var(--black);border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--line)}
+.aula .video video{width:100%;height:100%;display:block}
+.aula .video-empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:var(--space-5);background:var(--panel2)}
+.aula .tabpanel>*{animation:enter var(--dur-quick) var(--ease-out)}
+@keyframes enter{from{opacity:0}}
+.aula .step{border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:var(--space-3);background:var(--panel);overflow:hidden}
+.aula .step>button{width:100%;display:flex;gap:var(--space-3);align-items:center;background:none;border:0;color:var(--text);padding:var(--space-4) var(--space-5);text-align:left;min-height:56px}
+.aula .step>button:hover{background:var(--panel2)}
+.aula .step__num{width:30px;height:30px;border-radius:var(--radius-sm);background:var(--panel2);display:grid;place-items:center;font-weight:700;color:var(--primary);flex:none}
+.aula .step.is-done .step__num{background:var(--ok);color:var(--on-ok)}
+.aula .step__min{margin-left:auto;font-size:var(--text-xs);color:var(--muted);white-space:nowrap}
+.aula .step__body{display:none;padding:0 var(--space-5) var(--space-5) 60px}
+.aula .step.is-open .step__body{display:block}
+.aula .step__chev{transition:transform var(--dur-base) var(--ease-out);color:var(--muted)}
+.aula .step.is-open .step__chev{transform:rotate(90deg)}
+.aula .step__done{margin-top:var(--space-3)}
+.aula .list-steps{margin:0;padding-left:var(--space-5)}
+.aula .list-steps>li{margin:var(--space-2) 0}
+.aula .code-block{position:relative;background:var(--code);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:var(--space-3) 0;font:var(--text-sm)/1.6 var(--mono);color:var(--code-text);white-space:pre;overflow:auto}
+.aula .code-block__copy{position:absolute;top:var(--space-2);right:var(--space-2);display:inline-flex;align-items:center;gap:var(--space-1);background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:var(--radius-sm);padding:var(--space-1) var(--space-3);font:var(--text-xs) var(--font)}
+.aula .code-block__copy:hover{color:var(--text)}
+
+@media (max-width:860px){ .aula .step__body{padding-left:var(--space-5)} }
+@media (max-width:640px){ .aula .tabs{overflow-x:auto;flex-wrap:nowrap} .aula .tab{white-space:nowrap} }
+
+.aula .progress .meter{margin-top:var(--space-2)}
+
+/* paso de la guía: la altura se anima (grid 0fr -> 1fr) y lo cerrado sale del orden de tabulación */
+.aula .step__body{display:grid;grid-template-rows:0fr;padding:0;transition:grid-template-rows var(--dur-anim) var(--ease-out)}
+.aula .step.is-open .step__body{display:grid;grid-template-rows:1fr}
+.aula .step__inner{overflow:hidden;min-height:0;padding:0 var(--space-5) 0 60px;visibility:hidden;transition:visibility var(--dur-anim),padding var(--dur-anim) var(--ease-out)}
+.aula .step.is-open .step__inner{visibility:visible;padding-bottom:var(--space-5)}
+.aula .step.is-done .step__num{animation:num-pop var(--dur-base) var(--ease-out)}
+@keyframes num-pop{from{transform:scale(.9)}}
+@media (max-width:860px){ .aula .step__inner{padding-left:var(--space-5)} }
+
+/* tres marcas por clase en la barra lateral: video, guía y desafío */
+.aula .pips{margin-left:auto;display:inline-flex;gap:3px;flex:none}
+.aula .pips i{width:7px;height:7px;border-radius:var(--radius-round);border:1.5px solid var(--line-strong);transition:background var(--dur-base),border-color var(--dur-base)}
+.aula .pips i.on{background:var(--ok);border-color:var(--ok)}
+.aula .lesson-item.is-done .pips i{background:var(--ok);border-color:var(--ok)}
+
+/* pestañas: el subrayado crece desde el centro al activarse */
+.aula .tab{position:relative;border-bottom-color:transparent!important}
+.aula .tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary);transform:scaleX(0);transition:transform var(--dur-anim) var(--ease-out)}
+.aula .tab.is-active::after{transform:scaleX(1)}
+
+/* clase anterior y siguiente (reconocer en vez de recordar: siempre se sabe a dónde se va) */
+.aula .class-nav{display:flex;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-8);padding-top:var(--space-5);border-top:1px solid var(--line);flex-wrap:wrap}
+.aula .class-nav__link{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-md);text-decoration:none;color:var(--text);max-width:min(100%,380px);line-height:1.3;transition:border-color var(--dur-fast),transform var(--dur-fast) var(--ease-out)}
+.aula .class-nav__link:hover{border-color:var(--primary)}
+/* el desplazamiento solo con puntero real: en pantallas táctiles el hover se dispara en falso al tocar */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){ .aula .class-nav__link:hover{transform:translateY(-2px)} }
+.aula .class-nav__link small{display:block;color:var(--muted);font-size:var(--text-xs);margin-bottom:2px}
+.aula .class-nav__link .ico{color:var(--primary);flex:none}
+.aula .class-nav__link--next{margin-left:auto;text-align:right}
+
+/* Secuencia: las clases posteriores a la actual se ven, pero no se abren. El candado y el texto lo dicen, no solo el color. */
+.aula .lesson-item.is-locked{cursor:not-allowed;color:var(--muted)}
+.aula .lesson-item.is-locked:hover{background:none}
+.aula .lesson-item.is-locked .lesson-item__dot{border-style:dashed}
+.aula .class-nav__link.is-locked{cursor:not-allowed;color:var(--muted);border-style:dashed}
+.aula .class-nav__link.is-locked:hover{border-color:var(--line);transform:none}
+.aula .class-nav__link.is-locked .ico{color:var(--muted)}
+.aula .class-nav__hint{margin:var(--space-1) 0 0}

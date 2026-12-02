@@ -1,0 +1,31 @@
+/* Tablas de datos, barras de herramientas y formularios en rejilla (estudiantes y usuarios). */
+.aula .row-actions{white-space:nowrap;text-align:right}
+.aula .row-actions .btn{margin-left:var(--space-1)}
+.aula .inline-select{min-height:36px;padding:var(--space-1) var(--space-2);font-size:var(--text-sm);width:auto}
+.aula .meter-cell{display:flex;align-items:center;gap:var(--space-2);min-width:110px}
+.aula .meter-cell .num{min-width:3.5ch}
+.aula .toolbar{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:flex-end;margin-bottom:var(--space-4)}
+.aula .toolbar .field{margin:0}
+.aula .field--grow{flex:1;min-width:220px}
+.aula .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);align-items:start}
+.aula .form-grid .field{margin:0}
+.aula .form-grid__title{grid-column:1/-1;margin:0}
+.aula .form-grid__action{align-self:end}
+.aula .form-grid__error{grid-column:1/-1;margin:0}
+.aula .secret{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin:var(--space-2) 0}
+.aula .secret code{font:var(--text-md)/1 var(--mono);letter-spacing:.06em;background:var(--code);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-2) var(--space-3);user-select:all;color:var(--code-text)}
+
+/* teléfono: las tablas de datos se apilan como tarjetas */
+@media (max-width:860px){ .aula .row-actions{white-space:normal} }
+@media (max-width:640px){
+  .aula table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .aula table.stack,.aula table.stack tbody,.aula table.stack tr,.aula table.stack td{display:block;width:100%}
+  .aula table.stack tr{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line)}
+  .aula table.stack tbody tr:last-child{border-bottom:0}
+  .aula table.stack td,.aula table.data.stack td{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);border:0;padding:var(--space-1) 0;text-align:right}
+  .aula table.stack td::before{content:attr(data-label);color:var(--muted);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.6px;text-align:left;flex:none}
+  .aula table.stack td.row-actions{justify-content:flex-end;flex-wrap:wrap;padding-top:var(--space-3)}
+  .aula table.stack td.row-actions::before,.aula table.stack td.empty::before{content:none}
+  .aula table.stack .meter-cell{flex:1;max-width:55%;min-width:0}
+  .aula .form-grid{grid-template-columns:1fr}
+}

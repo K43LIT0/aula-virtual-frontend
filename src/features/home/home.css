@@ -1,0 +1,54 @@
+/* Inicio del estudiante: un próximo paso claro, la ruta de las 20 clases y el avance. Colores por fase, como en el landing. */
+.aula .home>section{margin-bottom:var(--space-8)}
+.aula .home h2{font-size:var(--text-lg);margin:0 0 var(--space-3)}
+
+/* bienvenida (solo la primera vez, descartable) */
+.aula .welcome{background:var(--info-bg);border:1px solid var(--info-line);border-radius:var(--radius-md);padding:var(--space-5) var(--space-6)}
+.aula .welcome ul{list-style:none;margin:0 0 var(--space-4);padding:0;display:grid;gap:var(--space-3)}
+.aula .welcome li{display:flex;gap:var(--space-3);align-items:flex-start;line-height:1.45}
+.aula .welcome li .ico{color:var(--info);margin-top:3px;flex:none}
+.aula .welcome .actions{margin-top:0}
+
+/* el siguiente paso */
+.aula .next{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-6)}
+.aula .next__body{min-width:min(100%,320px);flex:1}
+.aula .next__class{margin:0 0 var(--space-1);font-family:"Bricolage Grotesque",var(--font);font-weight:800;font-size:var(--text-xl);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.aula .next__n{display:block;font:600 var(--text-sm)/1.4 var(--font);letter-spacing:0;color:var(--muted);margin-bottom:var(--space-1)}
+.aula .next__what{margin:0 0 var(--space-4);color:var(--muted)}
+.aula .parts{list-style:none;margin:0;padding:0;display:flex;gap:var(--space-4);flex-wrap:wrap;font-size:var(--text-sm)}
+.aula .parts li{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--muted)}
+.aula .parts li.is-ok{color:var(--text)}
+.aula .parts__mark{width:20px;height:20px;border-radius:var(--radius-round);border:2px solid var(--line-strong);display:grid;place-items:center}
+.aula .parts li.is-ok .parts__mark{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+
+/* la ruta: 20 paradas agrupadas por módulo, cada módulo con el color de su fase */
+.aula .route__groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-5)}
+.aula .route__group{--c:var(--ph1)}
+.aula .route__group[data-phase="2"]{--c:var(--ph2)}.aula .route__group[data-phase="3"]{--c:var(--ph3)}.aula .route__group[data-phase="4"]{--c:var(--ph4)}
+.aula .route__group h3{font-size:var(--text-sm);margin:0 0 var(--space-3);padding-top:var(--space-3);border-top:3px solid var(--c);line-height:1.3}
+.aula .route__stops{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.aula .stop{--c:var(--ph1);width:40px;height:40px;border-radius:var(--radius-round);display:inline-grid;place-items:center;font:700 var(--text-sm)/1 var(--font);font-variant-numeric:tabular-nums;text-decoration:none;color:var(--muted);border:2px solid var(--line-strong);background:transparent;transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast)}
+.aula .route__group[data-phase="2"] .stop{--c:var(--ph2)}.aula .route__group[data-phase="3"] .stop{--c:var(--ph3)}.aula .route__group[data-phase="4"] .stop{--c:var(--ph4)}
+.aula .stop:hover{border-color:var(--c);color:var(--text)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){ .aula .stop:hover{transform:translateY(-2px)} }
+.aula .stop--done{background:var(--c);border-color:var(--c);color:var(--bg)}
+.aula .stop--started{border-color:var(--c);color:var(--text);border-style:dashed}
+.aula .stop--current{border-color:var(--c);color:var(--text);background:var(--active-bg);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--c)}
+.aula .stop{animation:stop-in var(--dur-base) var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 25ms)}
+@keyframes stop-in{from{opacity:0;transform:scale(.9)}}
+.aula .legend{list-style:none;margin:var(--space-5) 0 0;padding:0;display:flex;gap:var(--space-5);flex-wrap:wrap;font-size:var(--text-sm);color:var(--muted)}
+.aula .legend li{display:inline-flex;align-items:center;gap:var(--space-2)}
+.aula .legend .stop{width:24px;height:24px;animation:none;pointer-events:none;font-size:var(--text-xs);box-shadow:none}
+.aula .legend .stop--current{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--c)}
+.aula .stats .muted{margin:var(--space-3) 0}
+
+@media (max-width:1040px){ .aula .route__groups{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){
+  .aula .route__groups{grid-template-columns:minmax(0,1fr)}
+  .aula .next{padding:var(--space-5)} .aula .next .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){ .aula .stop{animation:none} }
+
+/* Clase bloqueada hasta aprobar la anterior: borde punteado y candado. */
+.aula .stop--locked{border-style:dashed;color:var(--muted);cursor:not-allowed;opacity:.7}
+.aula .stop--locked:hover{transform:none;border-color:var(--line-strong);color:var(--muted)}

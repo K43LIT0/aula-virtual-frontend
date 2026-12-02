@@ -1,0 +1,42 @@
+.aula .topbar{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-6);min-height:44px;flex-wrap:wrap}
+.aula .topbar__end{margin-left:auto;display:flex;align-items:center;gap:var(--space-3)}
+.aula .crumbs ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1);font-size:var(--text-sm)}
+.aula .crumbs li{display:inline-flex;align-items:center;gap:var(--space-1);color:var(--muted)}
+.aula .crumbs a{color:var(--muted);text-decoration:none;padding:var(--space-1) 0}
+.aula .crumbs a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.aula .crumbs li[aria-current="page"]{color:var(--text);font-weight:600}
+.aula .crumbs__sep{color:var(--line-strong)}
+
+/* estado del guardado */
+.aula .save{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--muted);min-height:32px}
+.aula .save--saved{color:var(--ok)}
+.aula .save--error{color:var(--bad)}
+.aula .save--idle{visibility:hidden}
+.aula .save__dot{width:8px;height:8px;border-radius:var(--radius-round);background:var(--primary);animation:savepulse 1s ease-in-out infinite}
+@keyframes savepulse{50%{transform:scale(.55);opacity:.5}}
+
+/* botón de búsqueda */
+.aula .palette-btn{gap:var(--space-2);color:var(--muted)}
+.aula .palette-btn:hover{color:var(--text)}
+.aula .kbd{display:inline-block;font:600 var(--text-xs)/1 var(--mono);color:var(--muted);background:var(--panel2);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;padding:3px 6px;white-space:nowrap}
+
+/* transición entre páginas */
+.aula .page{animation:page-in var(--dur-short) var(--ease-out)}
+@keyframes page-in{from{opacity:0}}
+
+@media (max-width:860px){
+  .aula .topbar{gap:var(--space-3)}
+  .aula .topbar__end{margin-left:auto}
+  .aula .palette-btn__text,.aula .palette-btn .kbd{display:none}
+  .aula .palette-btn{width:44px;padding:0}
+}
+/* con menos movimiento, el fundido de página se queda (no se mueve nada); solo se detiene el pulso */
+@media (prefers-reduced-motion:reduce){ .aula .save__dot{animation:none} }
+
+.aula .topbar .menu-toggle{margin-bottom:0}
+
+.aula .usercard__actions .btn{white-space:nowrap}
+.aula .usercard__actions{flex-wrap:wrap}
+.aula .palette-btn{min-width:176px;justify-content:flex-start}
+.aula .palette-btn .kbd{margin-left:auto}
+@media (max-width:860px){ .aula .palette-btn{min-width:44px;justify-content:center} }
